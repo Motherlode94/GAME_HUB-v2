@@ -79,13 +79,22 @@
     };
   }
 
+  // This file is served from <catalogue>/js/, whatever the depth of the game that loads it:
+  // the catalogue is found from the address of the script, not guessed from the name of a folder.
+  var shellScript = document.currentScript && document.currentScript.src;
+
   function fallbackCatalogHref() {
+    if (shellScript) {
+      try { return new URL("../index.html", shellScript).href; } catch (_error) { /* fall back to the path */ }
+    }
     var path = String(window.location.pathname || "").replace(/\\/g, "/").toLowerCase();
+    // A browser gives the path encoded ("/a%20revoir/"): decode it before looking for a folder name.
+    try { path = decodeURIComponent(path); } catch (_error) { /* keep the encoded path */ }
     if (path.indexOf("/a revoir/") !== -1) {
       if (path.indexOf("/new version/") !== -1) return "../../../index.html";
       return "../../index.html";
     }
-    if (path.indexOf("/a faire/") !== -1) return "../../index.html";
+    if (path.indexOf("/a faire/") !== -1 || path.indexOf("/done/") !== -1) return "../../index.html";
     return "../index.html";
   }
 
