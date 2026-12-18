@@ -50,6 +50,8 @@ jobs:
         run: node tests/enemy-durability-smoke.cjs
       - name: Back-to-catalogue link from every game
         run: node --test tests/game-shell-back-link.test.mjs
+      - name: Fonts served by this site
+        run: node --test tests/local-fonts.test.mjs
       - uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright

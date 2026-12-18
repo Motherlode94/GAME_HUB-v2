@@ -1,5 +1,5 @@
 /* ── FreeForce 2D — Styles ── */
-@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+@import url('../../../vendor/fonts/press-start-2p-400.css');
 
 *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
 

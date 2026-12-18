@@ -32,10 +32,8 @@ const games = shim.WGC_DATA.GAMES;
 // a listed game must not need more. Remove a line when the game has been made self-contained.
 const OUTSIDE = {
   'Hack n Slash': ['s3.amazonaws.com', 'img.craftpix.net', 'cdn.gamedevmarket.net'],
-  'Livre dont vous êtes le héros': ['fonts.googleapis.com', 'cdnjs.cloudflare.com', 'assets.mixkit.co'],
+  'Livre dont vous êtes le héros': ['cdnjs.cloudflare.com', 'assets.mixkit.co'],
   "No Man's Dawn": ['threejs.org'],
-  ...Object.fromEntries(['Artiste Manager', 'Fighting Legends', 'Free Force', 'Hero Forces', 'Anime Harem', 'Dungeon Crawler', "Vampire's Sim", 'MineCraft',
-    'Basket Sim', 'Football Manager', 'Hard Wood', 'NFL Sim', 'Axis Infinity', 'City Builder'].map(title => [title, ['fonts.googleapis.com']])),
 };
 // Errors that only exist because the other site is cut off: the game draws a picture it takes from elsewhere.
 const KNOWN_ERRORS = {
