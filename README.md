@@ -1,6 +1,6 @@
 # WarLike Gaming — GAME HUB v2
 
-Le portail de jeux web de WarLike : un catalogue de 60 jeux jouables dans le navigateur, avec recherche, filtres par statut, classement et scores locaux. Version 2.1.0.
+Le portail de jeux web de WarLike : un catalogue de 60 jeux jouables dans le navigateur, avec recherche, filtres par statut, classement et scores locaux. Version 2.2.0.
 
 Site statique, sans étape de compilation. Les scores et commentaires restent dans le navigateur.
 
@@ -46,10 +46,10 @@ Les autres essais navigateur (`tests/*-browser.mjs`, `tests/browser-portal-smoke
 
 ## Limites connues
 
-- **17 jeux prennent encore quelque chose sur un autre site** (surtout des polices Google) ; la liste exacte est dans `tests/all-games-browser.mjs`. Sans connexion, ou si ce site change, ils se dégradent.
+- **3 jeux prennent encore quelque chose sur un autre site** (Hack n Slash, Livre dont vous êtes le héros, No Man's Dawn) ; la liste exacte est dans `tests/all-games-browser.mjs`. Les polices du portail et des jeux du catalogue sont servies par le site depuis `vendor/fonts/`.
 - **Hack n Slash** (`A Revoir`) affiche comme sprites des images prises directement sur des boutiques de ressources (craftpix, gamedevmarket) et un hébergeur tiers. Les droits d'usage sont à vérifier avant toute mise en avant ; le jeu plante si ces images ne répondent pas.
 - **No Man's Dawn** charge un modèle 3D depuis `threejs.org`.
 - **Empire Game** (`A Revoir`) nomme un de ses objets `Map`, ce qui masque le `Map` du langage pour les autres scripts de sa page.
 - Dix-huit dossiers de jeux à la racine (`_2D …`, `_3D …`) et le dossier `P.A/` ne sont pas au catalogue : ils ne sont ouverts par aucun essai.
 - Pas de politique de sécurité (CSP) : beaucoup de jeux écrivent leurs scripts dans leur page, il faudrait les traiter un par un.
-- Le portail charge ses polices depuis Google Fonts.
+- Les dossiers hors catalogue (voir plus haut) chargent encore leurs polices depuis Google Fonts.

@@ -3,7 +3,7 @@
    Thème : terminal militaire, noir profond, accents bleu électrique
    ═══════════════════════════════════════════════════════════════ */
 
-@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap');
+@import url('../../../vendor/fonts/share-tech-mono-orbitron-rajdhani-300-400-500-700-900.css');
 
 /* ── VARIABLES ─────────────────────────────────────────────────── */
 :root {

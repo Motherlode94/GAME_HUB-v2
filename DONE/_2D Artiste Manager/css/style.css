@@ -1,4 +1,4 @@
-﻿@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,700;1,600&display=swap');
+﻿@import url('../../../vendor/fonts/syne-dm-mono-playfair-display-400-500-600-600i-700-800.css');
 
 :root {
   --bg:     #0a0c14;
