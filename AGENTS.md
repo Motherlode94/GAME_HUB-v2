@@ -18,6 +18,7 @@ npm run test:games
 - Déplacer un jeu d'un dossier de statut à un autre sans demande du propriétaire, ou créer une deuxième copie d'un jeu.
 - Modifier un jeu pour en corriger un autre : un défaut d'un jeu se corrige dans son dossier. Un changement de `js/game-shell.js` ou de `js/wgc-data.js` touche tous les jeux et se vérifie sur tous (`npm run test:games`).
 - Ajouter une dépendance à un autre site (script, police, image, son). La liste `OUTSIDE` de `tests/all-games-browser.mjs` ne doit que raccourcir (WL-WEB-004).
+- Élargir `_headers` : aucune origine nouvelle, et jamais d'origine extérieure pour les scripts, les styles ou les polices. Les exceptions nommées ne font que disparaître. Un nouveau jeu n'écrit ni script en ligne ni `onclick="…"`, pour que `'unsafe-inline'` puisse être retiré un jour.
 - Prendre une image, un son ou un modèle sur une boutique ou un site tiers sans licence écrite ; toute ressource tierce est copiée dans le dépôt et listée dans `THIRD_PARTY_NOTICES.md` (WL-REPO-004).
 - Effacer les scores, commentaires ou sauvegardes des joueurs (WL-DATA-001). Clés : `wgc_scores_*`, `wgc_comments_*`, et celles propres à chaque jeu.
 - Allonger `KNOWN_ERRORS` dans le test pour faire passer un jeu : une erreur se corrige.

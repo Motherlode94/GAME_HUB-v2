@@ -50,6 +50,6 @@ Les autres essais navigateur (`tests/*-browser.mjs`, `tests/browser-portal-smoke
 - **Hack n Slash** (`A Revoir`) affiche comme sprites des images prises directement sur des boutiques de ressources (craftpix, gamedevmarket) et un hébergeur tiers. Les droits d'usage sont à vérifier avant toute mise en avant ; le jeu plante si ces images ne répondent pas.
 - **No Man's Dawn** charge un modèle 3D depuis `threejs.org`.
 - **Empire Game** (`A Revoir`) nomme un de ses objets `Map`, ce qui masque le `Map` du langage pour les autres scripts de sa page.
-- Dix-huit dossiers de jeux à la racine (`_2D …`, `_3D …`) et le dossier `P.A/` ne sont pas au catalogue : ils ne sont ouverts par aucun essai.
-- Pas de politique de sécurité (CSP) : beaucoup de jeux écrivent leurs scripts dans leur page, il faudrait les traiter un par un.
-- Les dossiers hors catalogue (voir plus haut) chargent encore leurs polices depuis Google Fonts.
+- Dix-huit dossiers de jeux à la racine (`_2D …`, `_3D …`) et le dossier `P.A/` ne sont pas au catalogue : aucun essai ne les joue.
+- **Politique de sécurité partielle** (`_headers`, version 2.3.0) : aucun script, style ni police ne vient d'un autre site, et un jeu ne peut envoyer de données qu'à ce site. En revanche les scripts et gestionnaires écrits dans les pages restent autorisés (`'unsafe-inline'`) : 22 pages en dépendent, avec 283 gestionnaires `onclick="…"`. Les exceptions vers d'autres sites sont nommées dans `_headers` et vérifiées par `tests/policy.test.mjs`.
+- Les dossiers hors catalogue ne demandent plus rien à Google Fonts ni à un CDN : leurs polices, three.js r128 et Font Awesome sont dans `vendor/`.

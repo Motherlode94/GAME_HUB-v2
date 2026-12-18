@@ -52,6 +52,8 @@ jobs:
         run: node --test tests/game-shell-back-link.test.mjs
       - name: Fonts served by this site
         run: node --test tests/local-fonts.test.mjs
+      - name: Security policy
+        run: node --test tests/policy.test.mjs
       - uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright

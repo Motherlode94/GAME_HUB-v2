@@ -15,11 +15,13 @@ const root = path.resolve(import.meta.dirname, '..');
 const types = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
   '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.gif': 'image/gif',
   '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.wav': 'audio/wav', '.woff2': 'font/woff2', '.glb': 'model/gltf-binary'};
+// The games are served with the security policy of _headers, as the host does: what it blocks is a failure.
+const policy = readFileSync(path.join(root, '_headers'), 'utf8').match(/Content-Security-Policy: (.+)/)[1];
 const server = http.createServer((request, response) => {
   let file = path.join(root, decodeURIComponent(new URL(request.url, 'http://x').pathname));
   if (existsSync(file) && statSync(file).isDirectory()) file = path.join(file, 'index.html');
   if (!file.startsWith(root) || !existsSync(file)) { response.writeHead(404).end(); return; }
-  response.writeHead(200, {'content-type': types[path.extname(file).toLowerCase()] ?? 'application/octet-stream'}).end(readFileSync(file));
+  response.writeHead(200, {'content-type': types[path.extname(file).toLowerCase()] ?? 'application/octet-stream', 'content-security-policy': policy}).end(readFileSync(file));
 }).listen(0);
 const base = `http://127.0.0.1:${server.address().port}/`;
 
@@ -32,7 +34,7 @@ const games = shim.WGC_DATA.GAMES;
 // a listed game must not need more. Remove a line when the game has been made self-contained.
 const OUTSIDE = {
   'Hack n Slash': ['s3.amazonaws.com', 'img.craftpix.net', 'cdn.gamedevmarket.net'],
-  'Livre dont vous êtes le héros': ['cdnjs.cloudflare.com', 'assets.mixkit.co'],
+  'Livre dont vous êtes le héros': ['assets.mixkit.co'],
   "No Man's Dawn": ['threejs.org'],
 };
 // Errors that only exist because the other site is cut off: the game draws a picture it takes from elsewhere.
@@ -58,6 +60,7 @@ try {
       return route.abort();
     });
     page.on('pageerror', error => errors.push(error.message.split('\n')[0]));
+    page.on('console', message => { if (/Content Security Policy/.test(message.text())) errors.push('la politique de sécurité bloque : ' + message.text().replace(base, '').slice(0, 160)); });
     page.on('response', response => { if (response.status() === 404) missing.push(decodeURIComponent(response.url().replace(base, ''))); });
     page.on('dialog', dialog => dialog.dismiss().catch(() => {}));
     let status = 0;
