@@ -5,7 +5,7 @@
 | Dossier | Nombre de jeux | Signification |
 |---|---:|---|
 | `DONE/` | **28** | Classement historique « terminé », en attente de validation QA complète pour tout titre non certifié |
-| `A Faire/` | **23** | Prototypes et jeux encore en développement, en correction ou en test |
+| `A Faire/` | **27** | Prototypes et jeux encore en développement, en correction ou en test |
 | `A Revoir/` | **5** | Projets à restructurer, reprendre ou réévaluer |
 
 Les jeux sont classés selon leur **dossier GitHub**, et le portail les affiche avec les mêmes statuts et compteurs. Un jeu dans `DONE` n'est **pas automatiquement certifié sans bugs**.

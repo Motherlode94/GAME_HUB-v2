@@ -653,6 +653,24 @@ window.gameTick = function gameTick() {
 
 setInterval(() => window.gameTick(), 200);
 
+/* Municipal investment projects: optional, permanent benefits with up-front costs.
+   Different from milestone missions: the mayor chooses when to spend money. */
+const MUNICIPAL_PROJECTS = [
+  { id:'gardens', name:'🌳 Jardins communautaires', cost:650, happiness:8, income:0,
+    description:'Espaces verts et qualité de vie : +8 satisfaction.' },
+  { id:'logistics', name:'🚚 Plateforme logistique', cost:1600, happiness:-3, income:95,
+    description:'Activité économique : +95 $ par cycle fiscal, -3 satisfaction.' },
+  { id:'tramway', name:'🚋 Transport collectif', cost:2300, happiness:6, income:35,
+    description:'Mobilité et attractivité : +6 satisfaction, +35 $ par cycle.' }
+];
+let municipalInvestments = [];
+try {
+  const saved = JSON.parse(localStorage.getItem('warlike-municipal-projects') || '[]');
+  if (Array.isArray(saved)) municipalInvestments = saved.filter(id => MUNICIPAL_PROJECTS.some(p => p.id === id));
+} catch (_) {}
+/* Declared before the start-up calls below: recalcResources() reads these, and a `const` cannot be read
+   before the line that declares it (the game used to stop here, before its first display). */
+
 // ═══════════════════════════════════════
 //  INIT
 // ═══════════════════════════════════════
@@ -710,21 +728,6 @@ function initMunicipalPolicies() {
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initMunicipalPolicies);
 else initMunicipalPolicies();
 
-/* Municipal investment projects: optional, permanent benefits with up-front costs.
-   Different from milestone missions: the mayor chooses when to spend money. */
-const MUNICIPAL_PROJECTS = [
-  { id:'gardens', name:'🌳 Jardins communautaires', cost:650, happiness:8, income:0,
-    description:'Espaces verts et qualité de vie : +8 satisfaction.' },
-  { id:'logistics', name:'🚚 Plateforme logistique', cost:1600, happiness:-3, income:95,
-    description:'Activité économique : +95 $ par cycle fiscal, -3 satisfaction.' },
-  { id:'tramway', name:'🚋 Transport collectif', cost:2300, happiness:6, income:35,
-    description:'Mobilité et attractivité : +6 satisfaction, +35 $ par cycle.' }
-];
-let municipalInvestments = [];
-try {
-  const saved = JSON.parse(localStorage.getItem('warlike-municipal-projects') || '[]');
-  if (Array.isArray(saved)) municipalInvestments = saved.filter(id => MUNICIPAL_PROJECTS.some(p => p.id === id));
-} catch (_) {}
 function municipalProjectHappiness() {
   return MUNICIPAL_PROJECTS.reduce((sum,p) => sum + (municipalInvestments.includes(p.id) ? p.happiness : 0), 0);
 }

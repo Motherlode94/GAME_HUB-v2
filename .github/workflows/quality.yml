@@ -6,8 +6,10 @@ permissions:
   contents: read
 jobs:
   smoke:
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # Image épinglée : Playwright 1.56.1 n'a pas de Chromium pour les images plus récentes,
+    # et l'installation du navigateur échouait sur ubuntu-latest.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -46,9 +48,14 @@ jobs:
         run: node tests/three-rts-movement.cjs
       - name: Enemy durability regression
         run: node tests/enemy-durability-smoke.cjs
+      - name: Back-to-catalogue link from every game
+        run: node --test tests/game-shell-back-link.test.mjs
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-1.56.1-chromium
       - name: Install headless browser test runtime
         run: |
-          npm init -y
           npm install --no-save playwright@1.56.1
           npx playwright install --with-deps chromium
       - name: Validate Racing JavaScript syntax
@@ -66,3 +73,5 @@ jobs:
           node tests/racing-png-browser.mjs
           node tests/horror-upgrades-browser.mjs
           node tests/anachkel-horror-browser.mjs
+      - name: Open every game of the catalogue in a browser
+        run: node tests/all-games-browser.mjs
