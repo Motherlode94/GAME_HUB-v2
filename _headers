@@ -1,0 +1,13 @@
+# Politique de sécurité du portail et des jeux.
+# Ce qu'elle garantit : aucun script ne vient d'un autre site, et un jeu ne peut envoyer de données qu'à ce site.
+# Ce qu'elle ne garantit pas : les scripts et gestionnaires écrits dans les pages restent autorisés ('unsafe-inline'),
+# car 22 jeux en dépendent (283 gestionnaires onclick="…"). Les réécrire permettra de retirer cette exception.
+# Exceptions nommées, à supprimer quand le jeu concerné sera autonome (voir tests/all-games-browser.mjs) :
+#   connect-src threejs.org           No Man's Dawn charge un modèle d'exemple de three.js
+#   img-src craftpix, gamedevmarket, s3   Hack n Slash affiche des images de boutiques d'assets (droits à vérifier)
+#   img-src images.unsplash.com       fond d'Empire Game
+#   media-src assets.mixkit.co        sons du Livre dont vous êtes le héros
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://img.craftpix.net https://cdn.gamedevmarket.net https://s3.amazonaws.com https://images.unsplash.com; media-src 'self' blob: data: https://assets.mixkit.co; font-src 'self' data:; connect-src 'self' blob: data: https://threejs.org; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin

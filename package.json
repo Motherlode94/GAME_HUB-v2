@@ -1,6 +1,6 @@
 {
   "name": "game-hub-v2",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "private": true,
   "description": "WarLike Gaming : portail et catalogue de jeux web",
   "engines": { "node": ">=22" },
